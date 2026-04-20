@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Form</title>
+</head>
+<body>
+
+<h2>Thêm khóa học</h2>
+
+<form th:action="@{/save}" method="post"
+      enctype="multipart/form-data"
+      th:object="${course}">
+
+  <div>
+    <label for="id">ID:</label>
+    <input id="id" th:field="*{id}" />
+  </div>
+
+  <div>
+    <label for="courseName">Tên khóa học:</label>
+    <input id="courseName" th:field="*{courseName}" />
+    <p style="color:red" th:errors="*{courseName}"></p>
+  </div>
+
+  <div>
+    <label for="instructor">Giảng viên:</label>
+    <input id="instructor" th:field="*{instructor}" />
+    <p style="color:red" th:errors="*{instructor}"></p>
+  </div>
+
+  <div>
+    <label for="duration">Thời lượng:</label>
+    <input id="duration" th:field="*{duration}" />
+    <p style="color:red" th:errors="*{duration}"></p>
+  </div>
+
+  <div>
+    <label for="file">Ảnh:</label>
+    <input type="file" name="file" id="file"/>
+  </div>
+
+  <button type="submit">Lưu</button>
+</form>
+
+</body>
+</html>

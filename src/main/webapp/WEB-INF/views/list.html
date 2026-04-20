@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<!--<html lang="vi" xmlns:th="http://www.thymeleaf.org">-->
+<body>
+
+<a th:href="@{/add}"> Thêm </a>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Instructor</th>
+    <th>Duration</th>
+    <th>Ảnh</th>
+    <th>Action</th>
+  </tr>
+
+  <tr th:each="c : ${courses}">
+    <td th:text="${c.id}"></td>
+    <td th:text="${c.courseName}"></td>
+    <td th:text="${c.instructor}"></td>
+    <td th:text="${c.duration}"></td>
+    <td>
+      <img th:src="@{'/uploads/' + ${c.thumbnail}}" width="50"/>
+    </td>
+    <td>
+      <a th:href="@{/edit(id=${c.id})}">Sửa</a> |
+      <a th:href="@{/delete(id=${c.id})}">Xóa</a>
+    </td>
+  </tr>
+</table>
+
+</body>
+</html>
